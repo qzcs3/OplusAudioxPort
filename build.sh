@@ -17,16 +17,22 @@ mkdir -p "$OUT_DIR"
 
 COMMON_SO_FLAGS=(-O2 -shared -fPIC -fvisibility=hidden -static-libstdc++ -Wl,--exclude-libs,ALL -Wall -Wextra)
 
+# Keeps compiler-rt's outline-atomics CPU-feature constructor (which reads the
+# platform-only ro.arch property) out of every artifact. See the file header.
+ATOMICS_SHIM="$SCRIPT_DIR/src/compiler_rt_atomics_shim.cpp"
+
 echo "[BUILD] 1/4 liboplus_audiox_hidl.so"
 "$CXX" "${COMMON_SO_FLAGS[@]}" \
     -I"$SCRIPT_DIR/src" \
     "$SCRIPT_DIR/src/oplus_audiox_hidl.cpp" \
+    "$ATOMICS_SHIM" \
     -o "$OUT_DIR/liboplus_audiox_hidl.so" \
     -llog -ldl
 
 echo "[BUILD] 2/4 liboplus_spatializer_hidl.so"
 "$CXX" "${COMMON_SO_FLAGS[@]}" \
     "$SCRIPT_DIR/src/oplus_spatializer_hidl.cpp" \
+    "$ATOMICS_SHIM" \
     -o "$OUT_DIR/liboplus_spatializer_hidl.so" \
     -llog -ldl
 
@@ -35,8 +41,9 @@ if [[ ! -f "$SCRIPT_DIR/libs/libhidlbase.so" ]]; then
     echo "[ERR] Missing link stub: $SCRIPT_DIR/libs/libhidlbase.so" >&2
     exit 1
 fi
-"$CXX" -O2 -static-libstdc++ -Wl,--exclude-libs,ALL -Wall -Wextra \
+"$CXX" -O2 -static-libstdc++ -Wl,--exclude-libs,ALL -Wl,--export-dynamic -Wall -Wextra \
     "$SCRIPT_DIR/src/audio_effect_service64.cpp" \
+    "$ATOMICS_SHIM" \
     -o "$OUT_DIR/android.hardware.audio.effect.service.oplus64" \
     -L"$SCRIPT_DIR/libs" -lhidlbase -llog -Wl,--allow-shlib-undefined
 
@@ -65,6 +72,7 @@ fi
 "$CXX" "${COMMON_SO_FLAGS[@]}" \
     -I"$SCRIPT_DIR/src" \
     "$SCRIPT_DIR/src/oplus_audiox_aidl_shim.cpp" \
+    "$ATOMICS_SHIM" \
     -o "$OUT_DIR/liboplus_audiox_aidl_shim.so" \
     "${AUDIOX_LINK_FLAGS[@]}" -llog -ldl
 

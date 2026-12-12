@@ -12,9 +12,9 @@ constexpr uint32_t kAudioxTargetRate = 48000;
 constexpr uint32_t kAudioDeviceOutSpeaker = 0x2u;
 constexpr size_t kSpatialDelayMask = 255;
 
-constexpr const char* kDownsampleProp = "persist.sys.rianixia.downsample_audiox";
-constexpr const char* kLevelerProp = "persist.sys.rianixia.audiox_leveler";
-constexpr const char* kLevelerLogProp = "persist.sys.rianixia.audiox_leveler_log";
+constexpr const char* kDownsampleProp = "persist.vendor.rianixia.downsample_audiox";
+constexpr const char* kLevelerProp = "persist.vendor.rianixia.audiox_leveler";
+constexpr const char* kLevelerLogProp = "persist.vendor.rianixia.audiox_leveler_log";
 
 using SpatGetEnFn = int (*)(void* spatObj, int id, int* val);
 using SpatSetEnFn = int (*)(void* spatObj, int id, int val);

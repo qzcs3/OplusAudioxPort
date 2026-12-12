@@ -25,7 +25,7 @@ Options:
   --aidl-mode <mode>     AIDL routing mode: shim (default, RynxVolumeLeveler+ModeDsp) or direct
   --force-hal <mode>     Override HAL detection: auto (default) | aidl | hidl32 | hidl64
   --strip-dolby          Remove Dolby Atmos entries/files (for ColorOS builds)
-  --no-leveler-prop      Do not inject persist.sys.rianixia.audiox_leveler=true in build.prop
+  --no-leveler-prop      Do not inject persist.vendor.rianixia.audiox_leveler=true in build.prop
   --dry-run              Detect HAL & print plan without modifying target
   -h, --help             Show this help
 EOF
@@ -967,7 +967,7 @@ def patch_build_prop():
         print(f"  [WARN] {PART_NAME} build.prop not found; skipping prop injection.")
         return
     orig = bprop.read_text(encoding="utf-8", errors="ignore")
-    key = "persist.sys.rianixia.audiox_leveler"
+    key = "persist.vendor.rianixia.audiox_leveler"
     line_val = f"{key}=true"
     if re.search(rf"^{re.escape(key)}=", orig, flags=re.MULTILINE):
         content = re.sub(rf"^{re.escape(key)}=.*$", line_val, orig, flags=re.MULTILINE)
