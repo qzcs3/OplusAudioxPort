@@ -503,7 +503,19 @@ int32_t audioxCommand(effect_handle_t self, uint32_t cmdCode, uint32_t cmdSize, 
             memcpy(pOut, pIn, sizeof(effect_param_t) + pIn->psize);
             unsigned int vsize = *replySize - static_cast<uint32_t>(sizeof(effect_param_t) + voffset);
             int paramId = *reinterpret_cast<int32_t*>(pOut->data);
-            int ret = gSyms.getParam(ctx->impl, paramId, &vsize, pOut->data + voffset);
+            // Donor libOplusAudioxAidl getParam supports only ids {0,1,2,3,4,5,256};
+            // every other id returns -2 but logs two E lines (doGetParam/doGetParam2).
+            // AEC queries 0x100101a1 best-effort (AudioxService.smali). Return the
+            // identical -2 here without forwarding, keeping semantics unchanged.
+            int ret;
+            switch (paramId) {
+                case 0: case 1: case 2: case 3: case 4: case 5: case 256:
+                    ret = gSyms.getParam(ctx->impl, paramId, &vsize, pOut->data + voffset);
+                    break;
+                default:
+                    ret = -2;
+                    break;
+            }
             pOut->status = ret;
             pOut->vsize = (ret == 0) ? vsize : 0;
             *replySize = static_cast<uint32_t>(sizeof(effect_param_t) + voffset + pOut->vsize);
