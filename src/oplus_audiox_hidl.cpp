@@ -150,7 +150,11 @@ static const effect_descriptor_t kAudioxDescriptor = {
         EFFECT_FLAG_DEVICE_IND | EFFECT_FLAG_AUDIO_MODE_IND,
     0,
     1,
-    "OplusAudiox",
+    // ColorOS framework AudioEffect.getParameter(0x100101a1) returns version
+    // code 3 only for "OplusAudioX" (2 for "oppo_audiox_sw_effects"). The
+    // donor Ace 6 AIDL lib reports OplusAudioX; matching it silences the
+    // PARAM_GET_EFFECT_NAME warning and yields OPLUS_AUDIOX_VERSION_CODE=3.
+    "OplusAudioX",
     "OPLUS"
 };
 
