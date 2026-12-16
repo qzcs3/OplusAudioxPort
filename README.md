@@ -1,5 +1,11 @@
 # OPlusAudioxPort
 
+> **Samsung Galaxy A52s 5G / ColorOS 17 port (HAL-M12):** ported to the
+> A52s vendor partition's AIDL audio HAL in the ColorOS 17.0.1 port —
+> the AIDL shim path (`liboplus_audiox_aidl_shim.so`) is the one used
+> on this device. The generic multi-vendor installer below is kept
+> for reference.
+
 Port **OPlus AudioX (OReality)** and **OPlus Spatializer** to Android `vendor` or `odm` partitions. Works on both **HIDL** and **AIDL** audio HALs, on **Linux** and **Android (Termux)**.
 
 > **Copyright Notice:**
@@ -60,7 +66,7 @@ What happens when you run `./install.sh`:
 - Automatically checks whether your ROM uses **AIDL** or **HIDL**:
   - **AIDL vendor:** Keeps the vendor's own AIDL `IFactory` (does not install our prebuilt service) and routes AudioX through `liboplus_audiox_aidl_shim.so` so volume leveling and sound modes work.
   - **HIDL 64-bit vendor:** Keeps the vendor's own 64-bit `IEffectsFactory` and installs our HIDL shims.
-  - **HIDL 32-bit vendor (e.g. MediaTek):** Installs our 64-bit `android.hardware.audio.effect.service.oplus64`, disarms the 32-bit `IEffectsFactory`, and installs our HIDL shims.
+  - **HIDL 32-bit vendor:** Installs our 64-bit `android.hardware.audio.effect.service.oplus64`, disarms the 32-bit `IEffectsFactory`, and installs our HIDL shims.
 
 ### 2. Optional Flags
 
@@ -146,3 +152,15 @@ Built files go to `out/`.
 - **Our Shims & Scripts (`src/*`, `scripts/*`, `install.sh`, `build.sh`, `tests/*`):** MIT License.
 
 See [NOTICE.md](NOTICE.md) for full details.
+
+---
+
+## Target device & community
+
+Ported for **ColorOS 17.0.1 (Android 17) on the Samsung Galaxy A52s 5G
+(`a52sxq`, SM7325)** — clean-room implementation bound to the real A52s
+sysfs/hardware nodes; no donor-only nodes and no fabricated values.
+
+**Telegram**
+- Main channel: [@CoreXports](https://t.me/CoreXports)
+- Discussion group: [@CoreXHubb](https://t.me/CoreXHubb)
